@@ -1,0 +1,74 @@
+.contact-form-hook {
+  max-width: 400px;
+  margin: 30px auto;
+  padding: 20px;
+  border-radius: 15px;
+  background-color: #f8f9fa;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+
+.contact-form-hook:hover {
+  transform: scale(1.02);
+}
+
+.contact-form-hook h2 {
+  text-align: center;
+  color: #222;
+  margin-bottom: 15px;
+}
+
+.contact-form-hook form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-form-hook input,
+.contact-form-hook textarea {
+  padding: 10px;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+}
+
+.contact-form-hook button {
+  flex: 1;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s ease, background-color 0.3s;
+}
+
+.contact-form-hook button[type="submit"] {
+  background-color: #28a745;
+  color: white;
+}
+
+.contact-form-hook button[type="submit"]:hover {
+  background-color: #1e7e34;
+  transform: scale(1.03);
+}
+
+.contact-form-hook button[type="button"] {
+  background-color: #6c757d;
+  color: white;
+}
+
+.contact-form-hook button[type="button"]:hover {
+  background-color: #5a6268;
+  transform: scale(1.03);
+}
+
+.error-message {
+  color: #dc3545;
+  font-size: 13px;
+  margin-top: -8px;
+}
