@@ -1,0 +1,9 @@
+.user-card-vraper {
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    padding: 16px;
+    width: 250px;
+    margin: 10px;
+    text-align: center;
+    font-family: Arial;
+}

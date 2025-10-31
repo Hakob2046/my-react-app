@@ -43,26 +43,44 @@ import { UserList} from './components/UserList/Index';
 
 // export default App
 
+// import React from "react";
+// import ContactFormUseState from './components/das7homework/ContactFormUseState';
+// import ContactFormHookForm from './components/das7homework/ContactFormHookForm';
+// import "./App.css";
+
+// function App() {
+//   return (
+//     <div className="app-container">
+//       <h1>React Form Management</h1>
+
+//       <section className="form-section">
+//         <ContactFormUseState />
+//       </section>
+
+//       <section className="form-section">
+//         <ContactFormHookForm title='Contact Form (react-hook-form)' buttonText='Submit' btReset='Reset' />
+//       </section>
+//     </div>
+//   );
+// }
+
+// export default App;
+
 import React from "react";
-import ContactFormUseState from './components/das7homework/ContactFormUseState';
-import ContactFormHookForm from './components/das7homework/ContactFormHookForm';
-import "./App.css";
+import UserCard from './components/das8homework/ReactComponentTypeScript/UserCard';
 
-function App() {
+const App: React.FC = () => {
+  const handleClick=(e:React.MouseEvent<HTMLButtonElement, MouseEvent>)=>{
+    console.log(e)
+  }
   return (
-    <div className="app-container">
-      <h1>React Form Management</h1>
-
-      <section className="form-section">
-        <ContactFormUseState />
-      </section>
-
-      <section className="form-section">
-        <ContactFormHookForm />
-      </section>
+    <div style={{ display: "flex", gap: "20px" }}>
+      <UserCard name="Hakob" age={25} isOnline={true} handleClick={handleClick} />
+      <UserCard name="Anna" age={22} isOnline={false} handleClick={handleClick} />
     </div>
   );
-}
+};
 
 export default App;
+
 
