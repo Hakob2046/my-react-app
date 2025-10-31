@@ -1,8 +1,10 @@
 import React from "react";
-import { useForm } from "react-hook-form";
+import { SubmitHandler,  useForm, FieldValues } from "react-hook-form";
+import type { UserData,ContactFormHookFormProps } from "./type";
 import "./ContactFormHookForm.css";
 
-const ContactFormHookForm = () => {
+
+const ContactFormHookForm: React.FC<ContactFormHookFormProps> = ({title,buttonText,btReset}) => {
   const {
     register,
     handleSubmit,
@@ -10,7 +12,7 @@ const ContactFormHookForm = () => {
     reset,
   } = useForm();
 
-  const onSubmit = (data) => {
+  const onSubmit: SubmitHandler<UserData> = (data) => {
     console.log(data);
     alert(`Thanks, ${data.name}!`);
     reset();
@@ -18,10 +20,10 @@ const ContactFormHookForm = () => {
 
   return (
     <div className="contact-form-hook">
-      <h2>Contact Form (react-hook-form)</h2>
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <h2>{title}</h2>
+      <form onSubmit={handleSubmit(onSubmit as SubmitHandler<FieldValues>)}>
         <input {...register("name", { required: "Name is required" })} placeholder="Name" />
-        {errors.name && <p className="error-message">{errors.name.message}</p>}
+        {errors.name && <p className="error-message">{errors.name.message as string}</p>}
 
         <input
           {...register("email", {
@@ -30,15 +32,15 @@ const ContactFormHookForm = () => {
           })}
           placeholder="Email"
         />
-        {errors.email && <p className="error-message">{errors.email.message}</p>}
+        {errors.email && <p className="error-message">{errors.email.message as string}</p>}
 
         <textarea {...register("message", { required: "Message is required" })} placeholder="Message" />
-        {errors.message && <p className="error-message">{errors.message.message}</p>}
+        {errors.message && <p className="error-message">{errors.message.message as string}</p>}
 
         <div className="button-group">
-          <button type="submit">Submit</button>
+          <button type="submit">{buttonText}</button>
           <button type="button" onClick={() => reset()}>
-            Reset
+           {btReset}
           </button>
         </div>
       </form>
